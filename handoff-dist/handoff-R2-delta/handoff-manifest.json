@@ -1,0 +1,71 @@
+{
+  "schema": "repair-directory-handoff-bundle/1",
+  "bundle": "handoff-R2-delta",
+  "handover": "continuation-shift",
+  "release": "R2",
+  "createdAt": "2026-12-10T20:52:24.754Z",
+  "totalBytes": 898135,
+  "fileCount": 12,
+  "files": [
+    {
+      "path": "HANDOFF-README.md",
+      "bytes": 1340,
+      "sha256": "0831cbbc038373b7c36ea8d34ceffb39feb2b9652304e5e53342816271459687"
+    },
+    {
+      "path": "delta-manifest.json",
+      "bytes": 1495,
+      "sha256": "c67822b3070b382a283667adde73b83daaa3052c1ef791f61d69513b0690495a"
+    },
+    {
+      "path": "diagnostic/SHA256SUMS",
+      "bytes": 628,
+      "sha256": "0a69d81054e669c928dbdc0abf1b2ed21d0d88c4f31dc91f85c1a3daaddf0a06"
+    },
+    {
+      "path": "diagnostic/maps/hours-BY84X5bC.js.map",
+      "bytes": 646,
+      "sha256": "80908dd2c717a4683526858dcdd95fc16cc0864dd49a92554135bd087bdc6093"
+    },
+    {
+      "path": "diagnostic/maps/hours-C03j1Os5.js.map",
+      "bytes": 766,
+      "sha256": "323b2816ea09a1f290b3ae9cbd660779067fbbc32864427f49680c6f65fc19af"
+    },
+    {
+      "path": "diagnostic/maps/index-C8ebzxs7.js.map",
+      "bytes": 881044,
+      "sha256": "5b1eb21af0c4ef1a52c0d944e6dbe41e0b44467671ea7481c38464612d02271e"
+    },
+    {
+      "path": "diagnostic/pack-manifest.json",
+      "bytes": 3932,
+      "sha256": "a504239b22ce4f4ad3508c412927cb3644a0022df06f69a4acc82f1bf26bd935"
+    },
+    {
+      "path": "diagnostic/statement-ledger.json",
+      "bytes": 2067,
+      "sha256": "573f296cb30e62368aebf416cc972aba34c501b8c5c16167bc3466ee9f8d40e4"
+    },
+    {
+      "path": "diagnostic/tickets/R2-hours.json",
+      "bytes": 1516,
+      "sha256": "d88fcc3fadc0dc372f11c770e98a37daf8098cb0127af6c8c4c3fdeb2417deda"
+    },
+    {
+      "path": "diagnostic/tickets/R2-print.json",
+      "bytes": 1504,
+      "sha256": "42e7a220ca3fd7dc21c14486d27276153cce5d5cdc1d5481d4ffac7ffa701ac5"
+    },
+    {
+      "path": "source-delta/src/App.tsx",
+      "bytes": 2658,
+      "sha256": "b70899a8aa1220d8b064bec155487288c581eee0e8feb1550a9e0b551ad3d2bf"
+    },
+    {
+      "path": "source-delta/src/hours.ts",
+      "bytes": 539,
+      "sha256": "91bb533fee3ebbfe4381068b63ad891ec3ef626a04a286df749f032affd8af0d"
+    }
+  ]
+}

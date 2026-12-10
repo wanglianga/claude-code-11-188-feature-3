@@ -1,0 +1,62 @@
+{
+  "schema": "repair-directory-handoff-bytes/1",
+  "startedAt": "2026-12-10T20:52:25.619Z",
+  "handover": {
+    "firstShift": {
+      "bundle": "handoff-dist/handoff-R1-full",
+      "dirBytes": 931129,
+      "fileCount": 18,
+      "tarBytes": 218395,
+      "tarSha256": "00f0eaee3c7f2cee8c3832bb02c8ce390e880d182cb07ae72c797d68a89f938a"
+    },
+    "continuation": {
+      "bundle": "handoff-dist/handoff-R2-delta",
+      "dirBytes": 898135,
+      "fileCount": 12,
+      "tarBytes": 207386,
+      "added": [
+        {
+          "path": "src/hours.ts",
+          "sha256": "91bb533fee3ebbfe4381068b63ad891ec3ef626a04a286df749f032affd8af0d",
+          "bytes": 539
+        }
+      ],
+      "changed": [
+        {
+          "path": "src/App.tsx",
+          "sha256": "b70899a8aa1220d8b064bec155487288c581eee0e8feb1550a9e0b551ad3d2bf",
+          "bytes": 2658,
+          "previousSha256": "64d0087a3cff6bb145d02eb42a8249643e54593511ff32af07576b202600b460"
+        }
+      ],
+      "unchangedCount": 5
+    },
+    "totalCarriedDirBytes": 1829264,
+    "totalCarriedTarBytes": 425781
+  },
+  "phases": {
+    "firstShiftLocateBytes": 1790316,
+    "firstShiftPointAReferenceBytes": 1790316,
+    "continuationLocateBytes": 1791698,
+    "interleavedLocateBytes": 3606976,
+    "interleavedPerTicket": [
+      {
+        "ticketId": "R1-hours",
+        "readBytes": 902058
+      },
+      {
+        "ticketId": "R2-hours",
+        "readBytes": 901855
+      },
+      {
+        "ticketId": "R1-print",
+        "readBytes": 901492
+      },
+      {
+        "ticketId": "R2-print",
+        "readBytes": 901571
+      }
+    ]
+  },
+  "note": "readBytes 为工作站查错子进程经 ReadMeter 计量的实际磁盘读取字节（含工单/清单/台账/被引用 map/源码指纹扫描）；每次查错为独立离线进程。"
+}

@@ -1,7 +1,7 @@
 {
   "id": "R1-hours-error",
   "release": "R1",
-  "capturedAt": "2026-12-10T18:45:10.769Z",
+  "capturedAt": "2026-12-10T20:45:56.129Z",
   "url": "http://127.0.0.1:8137/R1/?hoursError=1#/store/songqiao",
   "expectedLocation": "src/releases/r1/hours.ts:16",
   "receipt": {
@@ -13,8 +13,8 @@
     "address": "松桥路 21 号",
     "url": "http://127.0.0.1:8137/R1/?hoursError=1#/store/songqiao",
     "stack": "Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at yt (http://127.0.0.1:8137/R1/assets/index-1xexiUjG.js:49:50983)",
-    "sequence": 658.2999999998137,
-    "capturedAt": "2026-12-10T18:45:10.728Z"
+    "sequence": 619,
+    "capturedAt": "2026-12-10T20:45:56.080Z"
   },
   "browserConsole": [
     "[R1] hours fault Error: [R1] Directory schedule unavailable for outlet songqiao\n    at a (http://127.0.0.1:8137/R1/assets/hours-BzywsOJ-.js:1:376)\n    at yt (http://127.0.0.1:8137/R1/assets/index-1xexiUjG.js:49:50983)"

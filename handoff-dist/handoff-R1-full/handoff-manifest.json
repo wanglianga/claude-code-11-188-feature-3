@@ -1,0 +1,106 @@
+{
+  "schema": "repair-directory-handoff-bundle/1",
+  "bundle": "handoff-R1-full",
+  "handover": "first-shift",
+  "release": "R1",
+  "createdAt": "2026-12-10T20:52:23.421Z",
+  "layout": {
+    "diagnostic": "R1 诊断包（台账/map/工单）",
+    "source": "R1 完整源码快照",
+    "tool": "零依赖离线查错工具"
+  },
+  "totalBytes": 931129,
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "HANDOFF-README.md",
+      "bytes": 1238,
+      "sha256": "d119423b3761f522534907a61493a216d7131e34e7a7ab476bccf3b9016129aa"
+    },
+    {
+      "path": "diagnostic/SHA256SUMS",
+      "bytes": 628,
+      "sha256": "88a5a25660612ab4aa471910d3a62566c15583133fd6d1bced3dd094e43f583e"
+    },
+    {
+      "path": "diagnostic/maps/hours-BY84X5bC.js.map",
+      "bytes": 646,
+      "sha256": "80908dd2c717a4683526858dcdd95fc16cc0864dd49a92554135bd087bdc6093"
+    },
+    {
+      "path": "diagnostic/maps/hours-CitSc2zF.js.map",
+      "bytes": 926,
+      "sha256": "123302525de8d97ca6467f58da4715d96336f2ea337bada7f34def6ae6c1773d"
+    },
+    {
+      "path": "diagnostic/maps/index-CZo-HKqV.js.map",
+      "bytes": 880965,
+      "sha256": "8776d9436be036b217464931778dcd8f7aa770790f8b233bda66f346291738be"
+    },
+    {
+      "path": "diagnostic/pack-manifest.json",
+      "bytes": 3791,
+      "sha256": "38c80e8bcd4385ec6bb98853109371fdc58c34057d9d2eacfca05b0db9957dc2"
+    },
+    {
+      "path": "diagnostic/statement-ledger.json",
+      "bytes": 2073,
+      "sha256": "75528092bab43cb877dbbb93c6602b5f2e3a1d8e27773c3f098838f8eae3787d"
+    },
+    {
+      "path": "diagnostic/tickets/R1-hours.json",
+      "bytes": 1521,
+      "sha256": "c87ba6088f7d147262cb548c62c5f14134a847c0d5ec239866499dce7661ce3c"
+    },
+    {
+      "path": "diagnostic/tickets/R1-print.json",
+      "bytes": 1504,
+      "sha256": "a89838ecf5e1a4ae836f0af6da6ae1f662527518ed1d2c27c78298d12fca7849"
+    },
+    {
+      "path": "source/index.html",
+      "bytes": 314,
+      "sha256": "1933bd3351622ea7ea4fa62499b5e030d0aed3ba246ffceda1833b0210da479f"
+    },
+    {
+      "path": "source/src/App.tsx",
+      "bytes": 2579,
+      "sha256": "64d0087a3cff6bb145d02eb42a8249643e54593511ff32af07576b202600b460"
+    },
+    {
+      "path": "source/src/legacy/hours.ts",
+      "bytes": 656,
+      "sha256": "5f88f61fbd22ba97258704d19fa7a9c1472de30d3b1833796c17353b52e71cc5"
+    },
+    {
+      "path": "source/src/main.tsx",
+      "bytes": 238,
+      "sha256": "a25c01d76f0b9d5538b07e7bb4f17cb2f2da12f4d03cc52a310fc051a281bd64"
+    },
+    {
+      "path": "source/src/print/hours.ts",
+      "bytes": 387,
+      "sha256": "dc2de25ff5bdcd68b1d50c6826278654f6b498d859a366155eed7667102c0b0c"
+    },
+    {
+      "path": "source/src/style.css",
+      "bytes": 1335,
+      "sha256": "1d77bbd3db9114229dab30e15899db154161cc73b44f539799e20de31fdba967"
+    },
+    {
+      "path": "tool/handoff-core.mjs",
+      "bytes": 26280,
+      "sha256": "43b547fb367e722e927e2a4d4c276b5f282314bd49d9082c6c4a740418c45e77"
+    },
+    {
+      "path": "tool/handoff-lookup.mjs",
+      "bytes": 4749,
+      "sha256": "2ee47de9f9438e66c1f2a4dc77e9b21734a21404444cbd80d3205575afc0c78d"
+    },
+    {
+      "path": "tool/offline-guard.cjs",
+      "bytes": 1299,
+      "sha256": "19c856367974be046f42e1dfd9f3488acef2c18aa2c8e9c642dd1cd55a75d985"
+    }
+  ]
+}

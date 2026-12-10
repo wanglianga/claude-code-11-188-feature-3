@@ -1,0 +1,219 @@
+{
+  "schema": "repair-directory-handoff-build-manifest/1",
+  "builtAt": "2026-12-10T20:52:25.286Z",
+  "artifacts": {
+    "r1Diagnostic": {
+      "dir": "handoff-dist/R1-diagnostic",
+      "bytes": 892054,
+      "files": 8
+    },
+    "r2Diagnostic": {
+      "dir": "handoff-dist/R2-diagnostic",
+      "bytes": 892103,
+      "files": 8
+    },
+    "r1FullBundle": {
+      "dir": "handoff-dist/handoff-R1-full",
+      "bytes": 931129,
+      "files": 18,
+      "tar": {
+        "tarPath": "handoff-dist/handoff-R1-full.tar.gz",
+        "tarBytes": 218395,
+        "tarSha256": "00f0eaee3c7f2cee8c3832bb02c8ce390e880d182cb07ae72c797d68a89f938a"
+      }
+    },
+    "r2DeltaBundle": {
+      "dir": "handoff-dist/handoff-R2-delta",
+      "bytes": 898135,
+      "files": 12,
+      "tar": {
+        "tarPath": "handoff-dist/handoff-R2-delta.tar.gz",
+        "tarBytes": 207386,
+        "tarSha256": "52838eae29ffe94213051d988d9d36bf364697a469af9e05ed03d06c66be646b"
+      }
+    }
+  },
+  "delta": {
+    "added": [
+      {
+        "path": "src/hours.ts",
+        "sha256": "91bb533fee3ebbfe4381068b63ad891ec3ef626a04a286df749f032affd8af0d",
+        "bytes": 539
+      }
+    ],
+    "changed": [
+      {
+        "path": "src/App.tsx",
+        "sha256": "b70899a8aa1220d8b064bec155487288c581eee0e8feb1550a9e0b551ad3d2bf",
+        "bytes": 2658,
+        "previousSha256": "64d0087a3cff6bb145d02eb42a8249643e54593511ff32af07576b202600b460"
+      }
+    ],
+    "unchangedCount": 5
+  },
+  "parity": [
+    {
+      "ticketId": "R1-hours",
+      "chunk": "hours-CitSc2zF.js",
+      "frame": {
+        "line": 1,
+        "column": 54
+      },
+      "builtin": {
+        "source": "src/legacy/hours.ts",
+        "line": 10,
+        "column": 10
+      },
+      "sourceMapLib": {
+        "source": "src/legacy/hours.ts",
+        "line": 10,
+        "column": 10,
+        "name": null
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R1-hours",
+      "chunk": "index-CZo-HKqV.js",
+      "frame": {
+        "line": 49,
+        "column": 36148
+      },
+      "builtin": {
+        "source": "src/App.tsx",
+        "line": 19,
+        "column": 17
+      },
+      "sourceMapLib": {
+        "source": "src/App.tsx",
+        "line": 19,
+        "column": 17,
+        "name": "weekdayHours"
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R1-print",
+      "chunk": "hours-BY84X5bC.js",
+      "frame": {
+        "line": 1,
+        "column": 42
+      },
+      "builtin": {
+        "source": "src/print/hours.ts",
+        "line": 6,
+        "column": 10
+      },
+      "sourceMapLib": {
+        "source": "src/print/hours.ts",
+        "line": 6,
+        "column": 10,
+        "name": null
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R1-print",
+      "chunk": "index-CZo-HKqV.js",
+      "frame": {
+        "line": 49,
+        "column": 36309
+      },
+      "builtin": {
+        "source": "src/App.tsx",
+        "line": 22,
+        "column": 8
+      },
+      "sourceMapLib": {
+        "source": "src/App.tsx",
+        "line": 22,
+        "column": 8,
+        "name": "printCaption"
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R2-hours",
+      "chunk": "hours-C03j1Os5.js",
+      "frame": {
+        "line": 1,
+        "column": 26
+      },
+      "builtin": {
+        "source": "src/hours.ts",
+        "line": 7,
+        "column": 10
+      },
+      "sourceMapLib": {
+        "source": "src/hours.ts",
+        "line": 7,
+        "column": 10,
+        "name": null
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R2-hours",
+      "chunk": "index-C8ebzxs7.js",
+      "frame": {
+        "line": 49,
+        "column": 36148
+      },
+      "builtin": {
+        "source": "src/App.tsx",
+        "line": 20,
+        "column": 17
+      },
+      "sourceMapLib": {
+        "source": "src/App.tsx",
+        "line": 20,
+        "column": 17,
+        "name": "weekdayHours"
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R2-print",
+      "chunk": "hours-BY84X5bC.js",
+      "frame": {
+        "line": 1,
+        "column": 42
+      },
+      "builtin": {
+        "source": "src/print/hours.ts",
+        "line": 6,
+        "column": 10
+      },
+      "sourceMapLib": {
+        "source": "src/print/hours.ts",
+        "line": 6,
+        "column": 10,
+        "name": null
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R2-print",
+      "chunk": "index-C8ebzxs7.js",
+      "frame": {
+        "line": 49,
+        "column": 36309
+      },
+      "builtin": {
+        "source": "src/App.tsx",
+        "line": 23,
+        "column": 8
+      },
+      "sourceMapLib": {
+        "source": "src/App.tsx",
+        "line": 23,
+        "column": 8,
+        "name": "printCaption"
+      },
+      "agree": true
+    }
+  ],
+  "publicBoundary": {
+    "note": "handoff-dist/ 与 reports/handoff/ 为值班交接资料，不进入 site/ 公开根；公开边界审计由 handoff/public-audit.mjs 独立执行。"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "repair-directory-handoff-fixture-conformance/1",
+  "at": "2026-12-10T20:53:02.639Z",
+  "fixtureZip": "/task-input/fixture.zip",
+  "status": "PASS",
+  "capturedStacks": {
+    "R1": [
+      "Error: Directory schedule unavailable",
+      "    at o (http://127.0.0.1:43803/R1/assets/hours-BcqPpG9Y.js:1:54)"
+    ],
+    "R2": [
+      "Error: Directory schedule unavailable",
+      "    at e (http://127.0.0.1:43803/assets/hours-DnnVNkZa.js:1:26)"
+    ]
+  },
+  "resolutions": {
+    "R1": {
+      "verdict": "VERIFIED",
+      "location": "src/legacy/hours.ts:5",
+      "readBytes": 1769808
+    },
+    "R2": {
+      "verdict": "VERIFIED",
+      "location": "src/hours.ts:2",
+      "readBytes": 1769609
+    },
+    "swap": {
+      "verdict": "UNVERIFIABLE",
+      "exitCode": 3
+    }
+  },
+  "sameNameCandidates": [
+    {
+      "path": "src/hours.ts",
+      "sha256": "62e1f6fa31cd02b7b26e68959904ae942d7f033217be6676ec842c0b3695b506",
+      "throwLine": 2,
+      "statement": "if (fail) throw new Error(\"Directory schedule unavailable\");"
+    },
+    {
+      "path": "src/legacy/hours.ts",
+      "sha256": "74be79f6346998c6534f403a9740e111ccdfe6441e651bf4425e4b8e98aea35e",
+      "throwLine": 5,
+      "statement": "if (legacyDirectory && fail) throw new Error(\"Directory schedule unavailable\");"
+    },
+    {
+      "path": "src/print/hours.ts",
+      "sha256": "1dbee8998dd54aeac33de72b716ebc64b3ecf22b798393a1a343f105f461f30d",
+      "throwLine": 3,
+      "statement": "if (fail) throw new Error(\"Directory schedule unavailable\");"
+    }
+  ],
+  "historicalLeakVectors": {
+    "archive-map-json": {
+      "url": "/R1/archive/hours-BcqPpG9Y.js.json",
+      "status": 200,
+      "bytes": 543,
+      "hasAbsWindowsPath": true,
+      "hasPrivateNote": false
+    },
+    "community-notes": {
+      "url": "/R2/community-notes.txt",
+      "status": 200,
+      "bytes": 47,
+      "hasAbsWindowsPath": false,
+      "hasPrivateNote": true
+    }
+  },
+  "checks": [
+    {
+      "id": "FIXTURE-CAPTURE-R1",
+      "pass": true,
+      "detail": "    at o (http://127.0.0.1:43803/R1/assets/hours-BcqPpG9Y.js:1:54)"
+    },
+    {
+      "id": "FIXTURE-CAPTURE-R2",
+      "pass": true,
+      "detail": "    at e (http://127.0.0.1:43803/assets/hours-DnnVNkZa.js:1:26)"
+    },
+    {
+      "id": "FIXTURE-R1-LEGACY-LINE",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/legacy/hours.ts:5",
+        "originalSource": "D:/claude-code-qa/output/prose-188/fixture/src/legacy/hours.ts",
+        "message": "定位核实通过（两处值班点一致）：工单 fixture-R1-hours（R1）→ src/legacy/hours.ts:5，产物帧 hours-BcqPpG9Y.js；确切语句：if (legacyDirectory && fail) throw new Error(\"Directory schedule unavailable\");；工作站源码 src/legacy/hours.ts 的 SHA-256 与交接台账一致（74be79f63469…）。"
+      }
+    },
+    {
+      "id": "FIXTURE-R1-ABS-PATH-STRIPPED",
+      "pass": true,
+      "detail": "D:/claude-code-qa/output/prose-188/fixture/src/legacy/hours.ts"
+    },
+    {
+      "id": "FIXTURE-R2-CURRENT-LINE",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/hours.ts:2",
+        "message": "定位核实通过（两处值班点一致）：工单 fixture-R2-hours（R2）→ src/hours.ts:2，产物帧 hours-DnnVNkZa.js；确切语句：if (fail) throw new Error(\"Directory schedule unavailable\");；工作站源码 src/hours.ts 的 SHA-256 与交接台账一致（62e1f6fa31cd…）。"
+      }
+    },
+    {
+      "id": "FIXTURE-SAMENAME-3-CANDIDATES",
+      "pass": true,
+      "detail": [
+        "src/hours.ts:2",
+        "src/legacy/hours.ts:5",
+        "src/print/hours.ts:3"
+      ]
+    },
+    {
+      "id": "FIXTURE-NAIVE-BASENAME-TRAP",
+      "pass": true,
+      "detail": {
+        "naive": "src/hours.ts:2",
+        "correct": "src/legacy/hours.ts:5"
+      }
+    },
+    {
+      "id": "FIXTURE-SWAP-UNVERIFIABLE",
+      "pass": true,
+      "detail": {
+        "verdict": "UNVERIFIABLE",
+        "exit": 3,
+        "message": "位置无法核实：工单要求的源码身份 src/legacy/hours.ts（台账 SHA-256 74be79f63469…）在工作站常规路径上的同名文件 src/legacy/hours.ts（实际 SHA-256 62e1f6fa31cd…）内容不一致，原文件已被换成同名错版（或版本资料错配）。已拒绝按文件名/ basename 给出行号。请移走错版并重新领用 R1 对应源码后再查。 工作站内同名 hours.ts 候选：src/hours.ts#62e1f6fa31；src/legacy/hours.ts#62e1f6fa31；src/print/hours.ts#1dbee8998d。"
+      }
+    },
+    {
+      "id": "FIXTURE-LEAK-VECTORS-REPRODUCED",
+      "pass": true,
+      "detail": {
+        "archive-map-json": {
+          "url": "/R1/archive/hours-BcqPpG9Y.js.json",
+          "status": 200,
+          "bytes": 543,
+          "hasAbsWindowsPath": true,
+          "hasPrivateNote": false
+        },
+        "community-notes": {
+          "url": "/R2/community-notes.txt",
+          "status": 200,
+          "bytes": 47,
+          "hasAbsWindowsPath": false,
+          "hasPrivateNote": true
+        }
+      }
+    }
+  ],
+  "pass": true
+}

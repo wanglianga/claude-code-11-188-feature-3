@@ -1,0 +1,46 @@
+{
+  "id": "R2-hours",
+  "release": "R2",
+  "area": "hours",
+  "capturedAt": "2026-12-10T20:52:17.573Z",
+  "url": "http://127.0.0.1:33317/?hoursError=1",
+  "expectedLocation": "src/hours.ts:7",
+  "expectedStatement": "throw new Error(\"[R2] current business hours unavailable\")",
+  "receipt": {
+    "release": "R2",
+    "area": "hours",
+    "address": "松桥路 21 号",
+    "doorplate": "合成门牌 1 号",
+    "url": "http://127.0.0.1:33317/?hoursError=1",
+    "stack": "Error: [R2] current business hours unavailable\n    at e (http://127.0.0.1:33317/assets/hours-C03j1Os5.js:1:26)\n    at U (http://127.0.0.1:33317/assets/index-C8ebzxs7.js:49:36148)"
+  },
+  "browserConsole": [
+    "Error: [R2] current business hours unavailable\n    at e (http://127.0.0.1:33317/assets/hours-C03j1Os5.js:1:26)\n    at U (http://127.0.0.1:33317/assets/index-C8ebzxs7.js:49:36148)"
+  ],
+  "networkFetches": [
+    {
+      "url": "/?hoursError=1",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/index-BwpAd6je.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/index-C8ebzxs7.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/hours-C03j1Os5.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentLength": null
+    }
+  ]
+}

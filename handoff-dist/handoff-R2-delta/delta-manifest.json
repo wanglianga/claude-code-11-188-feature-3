@@ -1,0 +1,47 @@
+{
+  "schema": "repair-directory-handoff-delta/1",
+  "bundle": "handoff-R2-delta",
+  "handover": "continuation-shift",
+  "baseRelease": "R1",
+  "targetRelease": "R2",
+  "createdAt": "2026-12-10T20:52:24.219Z",
+  "added": [
+    {
+      "path": "src/hours.ts",
+      "sha256": "91bb533fee3ebbfe4381068b63ad891ec3ef626a04a286df749f032affd8af0d",
+      "bytes": 539
+    }
+  ],
+  "changed": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "b70899a8aa1220d8b064bec155487288c581eee0e8feb1550a9e0b551ad3d2bf",
+      "bytes": 2658,
+      "previousSha256": "64d0087a3cff6bb145d02eb42a8249643e54593511ff32af07576b202600b460"
+    }
+  ],
+  "unchangedVerified": [
+    {
+      "path": "index.html",
+      "sha256": "1933bd3351622ea7ea4fa62499b5e030d0aed3ba246ffceda1833b0210da479f"
+    },
+    {
+      "path": "src/legacy/hours.ts",
+      "sha256": "5f88f61fbd22ba97258704d19fa7a9c1472de30d3b1833796c17353b52e71cc5"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "a25c01d76f0b9d5538b07e7bb4f17cb2f2da12f4d03cc52a310fc051a281bd64"
+    },
+    {
+      "path": "src/print/hours.ts",
+      "sha256": "dc2de25ff5bdcd68b1d50c6826278654f6b498d859a366155eed7667102c0b0c"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "1d77bbd3db9114229dab30e15899db154161cc73b44f539799e20de31fdba967"
+    }
+  ],
+  "application": "将 source-delta/ 按相对路径叠加到已解包的 R1 完整源码根。",
+  "toolNote": "查错工具沿用首班 handoff-R1-full/tool/，本增量包不重复携带。"
+}

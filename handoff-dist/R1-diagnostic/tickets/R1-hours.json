@@ -1,0 +1,46 @@
+{
+  "id": "R1-hours",
+  "release": "R1",
+  "area": "hours",
+  "capturedAt": "2026-12-10T20:52:15.801Z",
+  "url": "http://127.0.0.1:35075/?hoursError=1",
+  "expectedLocation": "src/legacy/hours.ts:10",
+  "expectedStatement": "throw new Error(\"[R1] legacy business hours unavailable\")",
+  "receipt": {
+    "release": "R1",
+    "area": "hours",
+    "address": "松桥路 21 号",
+    "doorplate": "合成门牌 1 号",
+    "url": "http://127.0.0.1:35075/?hoursError=1",
+    "stack": "Error: [R1] legacy business hours unavailable\n    at o (http://127.0.0.1:35075/assets/hours-CitSc2zF.js:1:54)\n    at U (http://127.0.0.1:35075/assets/index-CZo-HKqV.js:49:36148)"
+  },
+  "browserConsole": [
+    "Error: [R1] legacy business hours unavailable\n    at o (http://127.0.0.1:35075/assets/hours-CitSc2zF.js:1:54)\n    at U (http://127.0.0.1:35075/assets/index-CZo-HKqV.js:49:36148)"
+  ],
+  "networkFetches": [
+    {
+      "url": "/?hoursError=1",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/index-CZo-HKqV.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/index-BwpAd6je.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/hours-CitSc2zF.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentLength": null
+    }
+  ]
+}

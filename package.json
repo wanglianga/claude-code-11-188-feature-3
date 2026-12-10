@@ -24,7 +24,12 @@
     "shift-drill": "node scripts/shift-drill.mjs",
     "finalize-packs": "node scripts/finalize-packs.mjs",
     "verify": "node scripts/verify-all.mjs",
-    "serve:pack": "node scripts/serve-pack.mjs"
+    "serve:pack": "node scripts/serve-pack.mjs",
+    "handoff:build": "node handoff-lab/build-lab.mjs",
+    "handoff:drill": "node handoff/handoff-drill.mjs",
+    "handoff:audit": "node handoff/public-audit.mjs",
+    "handoff:fixture": "node handoff/handoff-conformance.mjs",
+    "handoff:accept": "node handoff-lab/build-lab.mjs && node handoff/handoff-drill.mjs && node handoff/handoff-conformance.mjs"
   },
   "dependencies": {
     "qrcode": "1.5.4",

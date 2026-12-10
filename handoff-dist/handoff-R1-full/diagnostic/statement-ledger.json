@@ -1,0 +1,60 @@
+{
+  "schema": "repair-directory-handoff-ledger/1",
+  "release": "R1",
+  "generatedAt": "2026-12-10T20:52:20.855Z",
+  "note": "每条工单的权威定位指纹；工作站查错时以本地源码 SHA-256 复核，不符即判位置无法核实。",
+  "tickets": [
+    {
+      "ticketId": "R1-hours",
+      "release": "R1",
+      "area": "hours",
+      "url": "http://127.0.0.1:35075/?hoursError=1",
+      "chunk": "hours-CitSc2zF.js",
+      "generated": {
+        "line": 1,
+        "column": 54
+      },
+      "logicalPath": "src/legacy/hours.ts",
+      "line": 10,
+      "column": 10,
+      "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+      "statementRaw": "    throw new Error(\"[R1] legacy business hours unavailable\");",
+      "fileSha256": "5f88f61fbd22ba97258704d19fa7a9c1472de30d3b1833796c17353b52e71cc5",
+      "mapFile": "hours-CitSc2zF.js.map",
+      "mapSha256": "123302525de8d97ca6467f58da4715d96336f2ea337bada7f34def6ae6c1773d",
+      "canonicalChecks": {
+        "logicalPath": true,
+        "line": true,
+        "statementContains": true,
+        "hashMatchesManifest": true,
+        "decoderParity": true
+      }
+    },
+    {
+      "ticketId": "R1-print",
+      "release": "R1",
+      "area": "print",
+      "url": "http://127.0.0.1:36767/?printError=1",
+      "chunk": "hours-BY84X5bC.js",
+      "generated": {
+        "line": 1,
+        "column": 42
+      },
+      "logicalPath": "src/print/hours.ts",
+      "line": 6,
+      "column": 10,
+      "statement": "throw new Error(\"Counter print caption unavailable\");",
+      "statementRaw": "    throw new Error(\"Counter print caption unavailable\");",
+      "fileSha256": "dc2de25ff5bdcd68b1d50c6826278654f6b498d859a366155eed7667102c0b0c",
+      "mapFile": "hours-BY84X5bC.js.map",
+      "mapSha256": "80908dd2c717a4683526858dcdd95fc16cc0864dd49a92554135bd087bdc6093",
+      "canonicalChecks": {
+        "logicalPath": true,
+        "line": true,
+        "statementContains": true,
+        "hashMatchesManifest": true,
+        "decoderParity": true
+      }
+    }
+  ]
+}

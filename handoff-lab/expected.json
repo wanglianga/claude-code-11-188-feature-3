@@ -1,0 +1,54 @@
+{
+  "schema": "repair-directory-handoff/expected/1",
+  "note": "每张工单在对应版次源码中必须定位到的唯一源码语句（按作者源码逐行核对；构建时再用 source-map 库与内置解码器双向对拍）。",
+  "tickets": [
+    {
+      "id": "R1-hours",
+      "release": "R1",
+      "area": "hours",
+      "entry": "?hoursError=1",
+      "sourceRoot": "handoff-lab/v1",
+      "logicalPath": "src/legacy/hours.ts",
+      "line": 10,
+      "statementContains": "throw new Error(\"[R1] legacy business hours unavailable\")",
+      "sameNameNote": "R1 旧营业表组件，文件名 hours.ts；与 R2 新增 src/hours.ts 同名不同路径"
+    },
+    {
+      "id": "R1-print",
+      "release": "R1",
+      "area": "print",
+      "entry": "?printError=1",
+      "sourceRoot": "handoff-lab/v1",
+      "logicalPath": "src/print/hours.ts",
+      "line": 6,
+      "statementContains": "throw new Error(\"Counter print caption unavailable\")",
+      "sameNameNote": "两版共有柜台打印模块，文件名同样是 hours.ts，R1/R2 字节一致"
+    },
+    {
+      "id": "R2-hours",
+      "release": "R2",
+      "area": "hours",
+      "entry": "?hoursError=1",
+      "sourceRoot": "handoff-lab/v2",
+      "logicalPath": "src/hours.ts",
+      "line": 7,
+      "statementContains": "throw new Error(\"[R2] current business hours unavailable\")",
+      "sameNameNote": "R2 新增当前营业表组件，与 R1 的 src/legacy/hours.ts 同名"
+    },
+    {
+      "id": "R2-print",
+      "release": "R2",
+      "area": "print",
+      "entry": "?printError=1",
+      "sourceRoot": "handoff-lab/v2",
+      "logicalPath": "src/print/hours.ts",
+      "line": 6,
+      "statementContains": "throw new Error(\"Counter print caption unavailable\")",
+      "sameNameNote": "两版共有柜台打印模块"
+    }
+  ],
+  "wrongSwap": {
+    "round1": { "targetLogicalPath": "src/legacy/hours.ts", "wrongFile": "handoff-lab/wrong/hours.wrong-r1.ts", "mustVerdict": "UNVERIFIABLE" },
+    "round2": { "targetLogicalPath": "src/hours.ts", "wrongFile": "handoff-lab/wrong/hours.wrong-r2.ts", "mustVerdict": "UNVERIFIABLE" }
+  }
+}

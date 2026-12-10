@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:45:27.882Z",
+  "generatedAt": "2026-12-10T20:46:14.374Z",
   "note": "工单均为验收时真实 Chromium 报错捕获；定位使用各版维护包 sourcemap，全程离线解析。",
   "schedules": [
     {

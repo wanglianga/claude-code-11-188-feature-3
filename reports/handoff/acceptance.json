@@ -1,0 +1,879 @@
+{
+  "schema": "repair-directory-handoff-acceptance/1",
+  "startedAt": "2026-12-10T20:52:25.619Z",
+  "finishedAt": "2026-12-10T20:52:51.570Z",
+  "command": "npm run handoff:accept",
+  "criterion": "两轮均满足：可核实工单定位正确、错版明确提示无法核实、公开交付私有资料为零；定位在工作站断网完成。",
+  "environment": {
+    "node": "v22.14.0",
+    "platform": "linux",
+    "sandbox": ".handoff-run",
+    "offlineGuard": "handoff/offline-guard.cjs"
+  },
+  "handover": {
+    "firstShift": {
+      "bundle": "handoff-dist/handoff-R1-full",
+      "dirBytes": 931129,
+      "fileCount": 18,
+      "tarBytes": 218395,
+      "tarSha256": "00f0eaee3c7f2cee8c3832bb02c8ce390e880d182cb07ae72c797d68a89f938a"
+    },
+    "continuation": {
+      "bundle": "handoff-dist/handoff-R2-delta",
+      "dirBytes": 898135,
+      "fileCount": 12,
+      "tarBytes": 207386,
+      "added": [
+        {
+          "path": "src/hours.ts",
+          "sha256": "91bb533fee3ebbfe4381068b63ad891ec3ef626a04a286df749f032affd8af0d",
+          "bytes": 539
+        }
+      ],
+      "changed": [
+        {
+          "path": "src/App.tsx",
+          "sha256": "b70899a8aa1220d8b064bec155487288c581eee0e8feb1550a9e0b551ad3d2bf",
+          "bytes": 2658,
+          "previousSha256": "64d0087a3cff6bb145d02eb42a8249643e54593511ff32af07576b202600b460"
+        }
+      ],
+      "unchangedCount": 5
+    },
+    "totalCarriedDirBytes": 1829264,
+    "totalCarriedTarBytes": 425781
+  },
+  "byteAccounting": {
+    "schema": "repair-directory-handoff-bytes/1",
+    "startedAt": "2026-12-10T20:52:25.619Z",
+    "handover": {
+      "firstShift": {
+        "bundle": "handoff-dist/handoff-R1-full",
+        "dirBytes": 931129,
+        "fileCount": 18,
+        "tarBytes": 218395,
+        "tarSha256": "00f0eaee3c7f2cee8c3832bb02c8ce390e880d182cb07ae72c797d68a89f938a"
+      },
+      "continuation": {
+        "bundle": "handoff-dist/handoff-R2-delta",
+        "dirBytes": 898135,
+        "fileCount": 12,
+        "tarBytes": 207386,
+        "added": [
+          {
+            "path": "src/hours.ts",
+            "sha256": "91bb533fee3ebbfe4381068b63ad891ec3ef626a04a286df749f032affd8af0d",
+            "bytes": 539
+          }
+        ],
+        "changed": [
+          {
+            "path": "src/App.tsx",
+            "sha256": "b70899a8aa1220d8b064bec155487288c581eee0e8feb1550a9e0b551ad3d2bf",
+            "bytes": 2658,
+            "previousSha256": "64d0087a3cff6bb145d02eb42a8249643e54593511ff32af07576b202600b460"
+          }
+        ],
+        "unchangedCount": 5
+      },
+      "totalCarriedDirBytes": 1829264,
+      "totalCarriedTarBytes": 425781
+    },
+    "phases": {
+      "firstShiftLocateBytes": 1790316,
+      "firstShiftPointAReferenceBytes": 1790316,
+      "continuationLocateBytes": 1791698,
+      "interleavedLocateBytes": 3606976,
+      "interleavedPerTicket": [
+        {
+          "ticketId": "R1-hours",
+          "readBytes": 902058
+        },
+        {
+          "ticketId": "R2-hours",
+          "readBytes": 901855
+        },
+        {
+          "ticketId": "R1-print",
+          "readBytes": 901492
+        },
+        {
+          "ticketId": "R2-print",
+          "readBytes": 901571
+        }
+      ]
+    },
+    "note": "readBytes 为工作站查错子进程经 ReadMeter 计量的实际磁盘读取字节（含工单/清单/台账/被引用 map/源码指纹扫描）；每次查错为独立离线进程。"
+  },
+  "interleaveTrace": [
+    {
+      "order": 1,
+      "ticketId": "R1-hours",
+      "release": "R1",
+      "pass": true,
+      "verdict": "VERIFIED",
+      "location": "src/legacy/hours.ts:10",
+      "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+      "chunk": "hours-CitSc2zF.js",
+      "readBytes": 902058
+    },
+    {
+      "order": 2,
+      "ticketId": "R2-hours",
+      "release": "R2",
+      "pass": true,
+      "verdict": "VERIFIED",
+      "location": "src/hours.ts:7",
+      "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+      "chunk": "hours-C03j1Os5.js",
+      "readBytes": 901855
+    },
+    {
+      "order": 3,
+      "ticketId": "R1-print",
+      "release": "R1",
+      "pass": true,
+      "verdict": "VERIFIED",
+      "location": "src/print/hours.ts:6",
+      "statement": "throw new Error(\"Counter print caption unavailable\");",
+      "chunk": "hours-BY84X5bC.js",
+      "readBytes": 901492
+    },
+    {
+      "order": 4,
+      "ticketId": "R2-print",
+      "release": "R2",
+      "pass": true,
+      "verdict": "VERIFIED",
+      "location": "src/print/hours.ts:6",
+      "statement": "throw new Error(\"Counter print caption unavailable\");",
+      "chunk": "hours-BY84X5bC.js",
+      "readBytes": 901571
+    }
+  ],
+  "ticketResults": {
+    "round1": [
+      {
+        "ticketId": "R1-hours",
+        "side": "B-new-pc",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "chunk": "hours-CitSc2zF.js",
+        "readBytes": 895441
+      },
+      {
+        "ticketId": "R1-print",
+        "side": "B-new-pc",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "chunk": "hours-BY84X5bC.js",
+        "readBytes": 894875
+      }
+    ],
+    "round2Continuation": [
+      {
+        "ticketId": "R2-hours",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/hours.ts:7",
+        "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+        "chunk": "hours-C03j1Os5.js",
+        "readBytes": 895991
+      },
+      {
+        "ticketId": "R2-print",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "chunk": "hours-BY84X5bC.js",
+        "readBytes": 895707
+      }
+    ],
+    "interleaved": [
+      {
+        "order": 1,
+        "ticketId": "R1-hours",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "chunk": "hours-CitSc2zF.js",
+        "readBytes": 902058
+      },
+      {
+        "order": 2,
+        "ticketId": "R2-hours",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/hours.ts:7",
+        "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+        "chunk": "hours-C03j1Os5.js",
+        "readBytes": 901855
+      },
+      {
+        "order": 3,
+        "ticketId": "R1-print",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "chunk": "hours-BY84X5bC.js",
+        "readBytes": 901492
+      },
+      {
+        "order": 4,
+        "ticketId": "R2-print",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "chunk": "hours-BY84X5bC.js",
+        "readBytes": 901571
+      }
+    ],
+    "pointA": [
+      {
+        "ticketId": "R1-hours",
+        "side": "A-release-workdir",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "chunk": "hours-CitSc2zF.js",
+        "readBytes": 895441
+      },
+      {
+        "ticketId": "R1-print",
+        "side": "A-release-workdir",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "chunk": "hours-BY84X5bC.js",
+        "readBytes": 894875
+      },
+      {
+        "ticketId": "R2-hours",
+        "side": "A-release-workdir",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/hours.ts:7",
+        "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+        "chunk": "hours-C03j1Os5.js",
+        "readBytes": 895991
+      },
+      {
+        "ticketId": "R2-print",
+        "side": "A-release-workdir",
+        "verdict": "VERIFIED",
+        "exitCode": 0,
+        "location": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "chunk": "hours-BY84X5bC.js",
+        "readBytes": 895707
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "SETUP-R1-BUNDLE",
+      "round": "round1",
+      "name": "首班完整包（诊断包+完整源码+离线工具）到达新电脑任意路径",
+      "pass": true,
+      "detail": ".handoff-run/point-B-duty-workstation/值班工作站B/首接旧版-任意目录 2026"
+    },
+    {
+      "id": "LOC-R1-hours-round1-B",
+      "round": "round1-B",
+      "name": "R1-hours 在round1-B定位到确切语句 src/legacy/hours.ts:10",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/legacy/hours.ts:10",
+        "expected": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "meterBytes": 895441
+      }
+    },
+    {
+      "id": "LOC-R1-hours-round1-A-release-workdir",
+      "round": "round1-A-release-workdir",
+      "name": "R1-hours 在round1-A-release-workdir定位到确切语句 src/legacy/hours.ts:10",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/legacy/hours.ts:10",
+        "expected": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "meterBytes": 895441
+      }
+    },
+    {
+      "id": "AGREE-R1-hours",
+      "round": "round1",
+      "name": "两处值班点对同一工单定位到同一条源码语句（B 任意解包路径 == A 发布工作目录）",
+      "pass": true,
+      "detail": {
+        "A": "src/legacy/hours.ts:10",
+        "B": "src/legacy/hours.ts:10"
+      }
+    },
+    {
+      "id": "LOC-R1-print-round1-B",
+      "round": "round1-B",
+      "name": "R1-print 在round1-B定位到确切语句 src/print/hours.ts:6",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/print/hours.ts:6",
+        "expected": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "meterBytes": 894875
+      }
+    },
+    {
+      "id": "LOC-R1-print-round1-A-release-workdir",
+      "round": "round1-A-release-workdir",
+      "name": "R1-print 在round1-A-release-workdir定位到确切语句 src/print/hours.ts:6",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/print/hours.ts:6",
+        "expected": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "meterBytes": 894875
+      }
+    },
+    {
+      "id": "AGREE-R1-print",
+      "round": "round1",
+      "name": "两处值班点对同一工单定位到同一条源码语句（B 任意解包路径 == A 发布工作目录）",
+      "pass": true,
+      "detail": {
+        "A": "src/print/hours.ts:6",
+        "B": "src/print/hours.ts:6"
+      }
+    },
+    {
+      "id": "LOC-R1-hours-round1-after-move",
+      "round": "round1-after-move",
+      "name": "R1-hours 在round1-after-move定位到确切语句 src/legacy/hours.ts:10",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/legacy/hours.ts:10",
+        "expected": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "meterBytes": 895441
+      }
+    },
+    {
+      "id": "MOVE-MATERIALS-R1",
+      "round": "round1",
+      "name": "移动整套交接资料到新任意路径后，R1 工单仍定位同一条语句（路径无关）",
+      "pass": true,
+      "detail": {
+        "newRoot": ".handoff-run/point-B-duty-workstation/搬迁后工作站-9f3a/异地任意目录-交接点",
+        "location": "src/legacy/hours.ts:10"
+      }
+    },
+    {
+      "id": "SWAP-R1-UNVERIFIABLE",
+      "round": "round1",
+      "name": "R1 原件被同名错版替换后明确判定“位置无法核实”（退出码 3，不给出自信行号）",
+      "pass": true,
+      "detail": {
+        "verdict": "UNVERIFIABLE",
+        "exit": 3,
+        "actualSha": "0ac29440573f",
+        "expectedSha": "5f88f61fbd22",
+        "message": "位置无法核实：工单要求的源码身份 src/legacy/hours.ts（台账 SHA-256 5f88f61fbd22…）在工作站常规路径上的同名文件 src/legacy/hours.ts（实际 SHA-256 0ac29440573f…）内容不一致，原文件已被换成同名错版（或版本资料错配）。已拒绝按文件名/ basename 给出行号。请移走错版并重新领用 R1 对应源码后再查。 工作站内同名 hours.ts 候选：src/legacy/hours.ts#0ac2944057；src/print/hours.ts#dc2de25ff5。"
+      }
+    },
+    {
+      "id": "LOC-R1-print-round1-swap-print-still-ok",
+      "round": "round1-swap-print-still-ok",
+      "name": "R1-print 在round1-swap-print-still-ok定位到确切语句 src/print/hours.ts:6",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/print/hours.ts:6",
+        "expected": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "meterBytes": 894921
+      }
+    },
+    {
+      "id": "SWAP-R1-ISOLATION",
+      "round": "round1",
+      "name": "替换 legacy/hours.ts 不影响共有 print/hours.ts 的 R1-print 定位",
+      "pass": true
+    },
+    {
+      "id": "LOC-R1-hours-round1-restored",
+      "round": "round1-restored",
+      "name": "R1-hours 在round1-restored定位到确切语句 src/legacy/hours.ts:10",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/legacy/hours.ts:10",
+        "expected": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "meterBytes": 895441
+      }
+    },
+    {
+      "id": "RESTORE-R1",
+      "round": "round1",
+      "name": "恢复 R1 原件后哈希复原且重新定位正确",
+      "pass": true,
+      "detail": {
+        "shaMatch": true
+      }
+    },
+    {
+      "id": "PUBLIC-ZERO-ROUND1",
+      "round": "round1",
+      "name": "第一轮结束时公开交付树（site/+duty-dist/）诊断资料与本地路径字节为零",
+      "pass": true,
+      "detail": {
+        "privateMaterialBytes": 0,
+        "siteForbidden": 0,
+        "siteMarkerHits": 0,
+        "dutyMarkerHits": 0
+      }
+    },
+    {
+      "id": "DELTA-CLASSIFICATION",
+      "round": "round2",
+      "name": "R2 增量仅含新增 src/hours.ts 与改动 src/App.tsx；legacy/print 等未改动文件不携带",
+      "pass": true,
+      "detail": {
+        "added": [
+          "src/hours.ts"
+        ],
+        "changed": [
+          "src/App.tsx"
+        ],
+        "unchanged": 5,
+        "applied": [
+          "src/App.tsx",
+          "src/hours.ts"
+        ]
+      }
+    },
+    {
+      "id": "SETUP-R2-DELTA",
+      "round": "round2",
+      "name": "R2 诊断包与增量源码到达既有 R1 工作站并叠加完成",
+      "pass": true
+    },
+    {
+      "id": "LOC-R2-hours-round2-continuation-B",
+      "round": "round2-continuation-B",
+      "name": "R2-hours 在round2-continuation-B定位到确切语句 src/hours.ts:7",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/hours.ts:7",
+        "expected": "src/hours.ts:7",
+        "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+        "meterBytes": 895991
+      }
+    },
+    {
+      "id": "AGREE-R2-hours-R2",
+      "round": "round2",
+      "name": "R2 工单在 B（增量叠加后任意源码根）与 A（R2 发布工作目录）定位同一条语句",
+      "pass": true,
+      "detail": {
+        "A": "src/hours.ts:7",
+        "B": "src/hours.ts:7"
+      }
+    },
+    {
+      "id": "LOC-R2-print-round2-continuation-B",
+      "round": "round2-continuation-B",
+      "name": "R2-print 在round2-continuation-B定位到确切语句 src/print/hours.ts:6",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/print/hours.ts:6",
+        "expected": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "meterBytes": 895707
+      }
+    },
+    {
+      "id": "AGREE-R2-print-R2",
+      "round": "round2",
+      "name": "R2 工单在 B（增量叠加后任意源码根）与 A（R2 发布工作目录）定位同一条语句",
+      "pass": true,
+      "detail": {
+        "A": "src/print/hours.ts:6",
+        "B": "src/print/hours.ts:6"
+      }
+    },
+    {
+      "id": "LOC-R1-hours-interleaved#1",
+      "round": "interleaved#1",
+      "name": "R1-hours 在interleaved#1定位到确切语句 src/legacy/hours.ts:10",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/legacy/hours.ts:10",
+        "expected": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "meterBytes": 902058
+      }
+    },
+    {
+      "id": "LOC-R2-hours-interleaved#2",
+      "round": "interleaved#2",
+      "name": "R2-hours 在interleaved#2定位到确切语句 src/hours.ts:7",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/hours.ts:7",
+        "expected": "src/hours.ts:7",
+        "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+        "meterBytes": 901855
+      }
+    },
+    {
+      "id": "LOC-R1-print-interleaved#3",
+      "round": "interleaved#3",
+      "name": "R1-print 在interleaved#3定位到确切语句 src/print/hours.ts:6",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/print/hours.ts:6",
+        "expected": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "meterBytes": 901492
+      }
+    },
+    {
+      "id": "LOC-R2-print-interleaved#4",
+      "round": "interleaved#4",
+      "name": "R2-print 在interleaved#4定位到确切语句 src/print/hours.ts:6",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/print/hours.ts:6",
+        "expected": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "meterBytes": 901571
+      }
+    },
+    {
+      "id": "INTERLEAVE-2V-2EACH",
+      "round": "round2",
+      "name": "交错序列 R1h→R2h→R1p→R2p 四张工单全部定位到各自确切语句（同名 hours.ts 组件未串档）",
+      "pass": true,
+      "detail": [
+        "1:R1-hours=src/legacy/hours.ts:10",
+        "2:R2-hours=src/hours.ts:7",
+        "3:R1-print=src/print/hours.ts:6",
+        "4:R2-print=src/print/hours.ts:6"
+      ]
+    },
+    {
+      "id": "SWAP-R2-UNVERIFIABLE",
+      "round": "round2",
+      "name": "R2 同名原件被错版替换后明确提示“位置无法核实”",
+      "pass": true,
+      "detail": {
+        "verdict": "UNVERIFIABLE",
+        "exit": 3,
+        "message": "位置无法核实：工单要求的源码身份 src/hours.ts（台账 SHA-256 91bb533fee3e…）在工作站常规路径上的同名文件 src/hours.ts（实际 SHA-256 75e10efb0671…）内容不一致，原文件已被换成同名错版（或版本资料错配）。已拒绝按文件名/ basename 给出行号。请移走错版并重新领用 R2 对应源码后再查。 工作站内同名 hours.ts 候选：src/hours.ts#75e10efb06；src/legacy/hours.ts#5f88f61fbd；src/print/hours.ts#dc2de25ff5。"
+      }
+    },
+    {
+      "id": "LOC-R1-hours-round2-swap-R1-still-ok",
+      "round": "round2-swap-R1-still-ok",
+      "name": "R1-hours 在round2-swap-R1-still-ok定位到确切语句 src/legacy/hours.ts:10",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/legacy/hours.ts:10",
+        "expected": "src/legacy/hours.ts:10",
+        "statement": "throw new Error(\"[R1] legacy business hours unavailable\");",
+        "meterBytes": 902115
+      }
+    },
+    {
+      "id": "SWAP-R2-ISOLATION",
+      "round": "round2",
+      "name": "替换 R2 src/hours.ts 不影响 R1 legacy/hours.ts 工单定位",
+      "pass": true
+    },
+    {
+      "id": "LOC-R2-hours-round2-restored",
+      "round": "round2-restored",
+      "name": "R2-hours 在round2-restored定位到确切语句 src/hours.ts:7",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/hours.ts:7",
+        "expected": "src/hours.ts:7",
+        "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+        "meterBytes": 901855
+      }
+    },
+    {
+      "id": "RESTORE-R2",
+      "round": "round2",
+      "name": "恢复 R2 原件后重新定位正确",
+      "pass": true
+    },
+    {
+      "id": "MOVE-AWAY-R2-PACK-R1-OK",
+      "round": "round2",
+      "name": "单独移走 R2 资料后，R1 工单仍可离线定位",
+      "pass": true
+    },
+    {
+      "id": "MOVE-AWAY-R2-PACK-R2-BLOCKED",
+      "round": "round2",
+      "name": "R2 诊断包被单独移走后，R2 工单得到明确缺资料提示（退出码 2），不影响 R1",
+      "pass": true,
+      "detail": {
+        "verdict": "MATERIAL_MISSING",
+        "exit": 2,
+        "message": "诊断包目录不存在：<REPO>/.handoff-run/point-B-duty-workstation/搬迁后工作站-9f3a/异地任意目录-交接点/packs/R2；该版资料可能已被移走，请重新领取交接包。"
+      }
+    },
+    {
+      "id": "RESTORE-R2-PACK",
+      "round": "round2",
+      "name": "R2 资料移回后工作站恢复两版齐备",
+      "pass": true
+    },
+    {
+      "id": "FINAL-MOVE-INUSE-SOURCE",
+      "round": "round2",
+      "name": "最后移动仍在使用的 R1 营业表源码到任意新位置后，按内容哈希找回并定位同一条语句",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED_RELOCATED",
+        "location": "src/legacy/hours.ts:10",
+        "actualLocalPath": "_relocated-by-drill/legacy-hours.moved.ts"
+      }
+    },
+    {
+      "id": "LOC-R1-print-round2-final-move-print-unaffected",
+      "round": "round2-final-move-print-unaffected",
+      "name": "R1-print 在round2-final-move-print-unaffected定位到确切语句 src/print/hours.ts:6",
+      "pass": true,
+      "detail": {
+        "verdict": "VERIFIED",
+        "location": "src/print/hours.ts:6",
+        "expected": "src/print/hours.ts:6",
+        "statement": "throw new Error(\"Counter print caption unavailable\");",
+        "meterBytes": 901492
+      }
+    },
+    {
+      "id": "PUBLIC-ZERO-PRIVATE",
+      "round": "public",
+      "name": "公开交付（site/ + duty-dist/ + 匿名 HTTP 实际取得文件）中诊断资料与工作站本地路径字节为零",
+      "pass": true,
+      "detail": {
+        "privateMaterialBytes": 0,
+        "siteForbidden": 0,
+        "siteMarkerHits": 0,
+        "httpProbesPass": "10/10",
+        "assetsScanned": 10
+      }
+    },
+    {
+      "id": "OFFLINE-LOOKUP",
+      "round": "offline",
+      "name": "工作站定位进程注入断网守卫且查错核心/CLI 无任何网络模块或 fetch 调用",
+      "pass": true,
+      "detail": {
+        "guard": "handoff/offline-guard.cjs",
+        "networkApiInToolSource": false
+      }
+    }
+  ],
+  "publicAudit": {
+    "pass": true,
+    "privateMaterialBytes": 0,
+    "site": {
+      "files": 44,
+      "bytes": 985414,
+      "forbiddenFiles": [],
+      "markerHits": []
+    },
+    "dutyDist": {
+      "files": 4,
+      "bytes": 244915,
+      "forbiddenFiles": [],
+      "markerHits": []
+    },
+    "http": {
+      "probes": [
+        {
+          "name": "居民根入口 /（R2）",
+          "url": "/",
+          "status": 200,
+          "expected": 200,
+          "bytes": 466,
+          "pass": true
+        },
+        {
+          "name": "目录前缀入口 /directory/",
+          "url": "/directory/",
+          "status": 200,
+          "expected": 200,
+          "bytes": 466,
+          "pass": true
+        },
+        {
+          "name": "旧二维码版 /R1/",
+          "url": "/R1/",
+          "status": 200,
+          "expected": 200,
+          "bytes": 466,
+          "pass": true
+        },
+        {
+          "name": "当前版次 /R2/",
+          "url": "/R2/",
+          "status": 200,
+          "expected": 200,
+          "bytes": 466,
+          "pass": true
+        },
+        {
+          "name": "首班交接包清单（不应公开）",
+          "url": "/handoff-dist/handoff-R1-full/handoff-manifest.json",
+          "status": 404,
+          "expected": 404,
+          "bytes": 13,
+          "pass": true
+        },
+        {
+          "name": "R1 语句台账（不应公开）",
+          "url": "/handoff-dist/R1-diagnostic/statement-ledger.json",
+          "status": 404,
+          "expected": 404,
+          "bytes": 13,
+          "pass": true
+        },
+        {
+          "name": "交接验收报告（不应公开）",
+          "url": "/reports/handoff/acceptance.json",
+          "status": 404,
+          "expected": 404,
+          "bytes": 13,
+          "pass": true
+        },
+        {
+          "name": "交接实验室源码（不应公开）",
+          "url": "/handoff-lab/v1/src/legacy/hours.ts",
+          "status": 404,
+          "expected": 404,
+          "bytes": 13,
+          "pass": true
+        },
+        {
+          "name": "总部维护资料（匿名应 401）",
+          "url": "/maintenance/R1/sources.json",
+          "status": 401,
+          "expected": 401,
+          "bytes": 64,
+          "pass": true
+        },
+        {
+          "name": "值班台界面 /duty/",
+          "url": "/duty/",
+          "status": 200,
+          "expected": 200,
+          "bytes": 513,
+          "pass": true
+        }
+      ],
+      "fetchedAssets": [
+        {
+          "url": "/R1/assets/index-1xexiUjG.js",
+          "status": 200,
+          "bytes": 209968,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/R1/assets/index-Dp2vjk78.css",
+          "status": 200,
+          "bytes": 5750,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/R2/assets/index-DK8Hk7qm.js",
+          "status": 200,
+          "bytes": 234725,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/R2/assets/index-Dp2vjk78.css",
+          "status": 200,
+          "bytes": 5750,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/assets/index-DK8Hk7qm.js",
+          "status": 200,
+          "bytes": 234725,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/assets/index-Dp2vjk78.css",
+          "status": 200,
+          "bytes": 5750,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/directory/assets/index-DK8Hk7qm.js",
+          "status": 200,
+          "bytes": 234725,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/directory/assets/index-Dp2vjk78.css",
+          "status": 200,
+          "bytes": 5750,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/duty/assets/duty-CyNGp0fP.js",
+          "status": 200,
+          "bytes": 236403,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        },
+        {
+          "url": "/duty/assets/duty-Duj-2gbU.css",
+          "status": 200,
+          "bytes": 7486,
+          "sourceMappingUrlRef": false,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "overallPass": true
+}

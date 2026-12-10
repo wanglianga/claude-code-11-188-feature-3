@@ -90,6 +90,19 @@ stage("值班台资料计量页浏览器验证", [
   resolve(repoRoot, "scripts/check-duty-materials.mjs"), "--base", BASE,
 ]);
 
+// 9-11) 跨电脑离线诊断交接（feature-3）：重建同名组件两版样本+真实工单+交接包，
+//       两轮验收演练（38 断言，含两轮公开零私有字节检查、错版替换/资料移动/字节计量），
+//       再与题目 /task-input/fixture.zip 原始样本对拍（fixture 缺失时该阶段自行 skip）。
+stage("跨电脑交接：构建两版样本 + 真实工单 + 首班/续班交接包", [
+  resolve(repoRoot, "handoff-lab/build-lab.mjs"),
+]);
+stage("跨电脑交接：两轮验收演练 + 公开边界审计", [
+  resolve(repoRoot, "handoff/handoff-drill.mjs"),
+]);
+stage("跨电脑交接：题目 fixture 原始样本对拍", [
+  resolve(repoRoot, "handoff/handoff-conformance.mjs"),
+]);
+
 shutdown();
 await new Promise((r) => setTimeout(r, 800));
 

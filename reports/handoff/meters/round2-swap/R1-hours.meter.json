@@ -1,0 +1,81 @@
+{
+  "totalBytes": 902115,
+  "fileCount": 15,
+  "files": [
+    {
+      "label": "ticket:R1-hours.json",
+      "role": "ticket",
+      "bytes": 1521
+    },
+    {
+      "label": "pack-manifest.json",
+      "role": "manifest",
+      "bytes": 3791
+    },
+    {
+      "label": "statement-ledger.json",
+      "role": "ledger",
+      "bytes": 2073
+    },
+    {
+      "label": "pack-manifest.json",
+      "role": "manifest",
+      "bytes": 3932
+    },
+    {
+      "label": "statement-ledger.json",
+      "role": "ledger",
+      "bytes": 2067
+    },
+    {
+      "label": "pack:maps/hours-CitSc2zF.js.map",
+      "role": "map",
+      "bytes": 926
+    },
+    {
+      "label": "pack:maps/index-CZo-HKqV.js.map",
+      "role": "map",
+      "bytes": 880965
+    },
+    {
+      "label": "source-scan:index.html",
+      "role": "source-scan",
+      "bytes": 314
+    },
+    {
+      "label": "source-scan:src/App.tsx",
+      "role": "source-scan",
+      "bytes": 2658
+    },
+    {
+      "label": "source-scan:src/hours.ts",
+      "role": "source-scan",
+      "bytes": 596
+    },
+    {
+      "label": "source-scan:src/legacy/hours.ts",
+      "role": "source-scan",
+      "bytes": 656
+    },
+    {
+      "label": "source-scan:src/main.tsx",
+      "role": "source-scan",
+      "bytes": 238
+    },
+    {
+      "label": "source-scan:src/print/hours.ts",
+      "role": "source-scan",
+      "bytes": 387
+    },
+    {
+      "label": "source-scan:src/style.css",
+      "role": "source-scan",
+      "bytes": 1335
+    },
+    {
+      "label": "source-line:src/legacy/hours.ts",
+      "role": "source-statement",
+      "bytes": 656
+    }
+  ]
+}

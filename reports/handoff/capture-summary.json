@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-12-10T20:52:14.702Z",
+  "tickets": [
+    {
+      "id": "R1-hours",
+      "release": "R1",
+      "stackFrames": 3,
+      "hoursFrame": "hours-CitSc2zF.js:1:54",
+      "fetchedFiles": 4,
+      "fetchedBytes": 0,
+      "ticketFile": "reports/handoff/tickets/R1-hours.json"
+    },
+    {
+      "id": "R1-print",
+      "release": "R1",
+      "stackFrames": 3,
+      "hoursFrame": "hours-BY84X5bC.js:1:42",
+      "fetchedFiles": 4,
+      "fetchedBytes": 0,
+      "ticketFile": "reports/handoff/tickets/R1-print.json"
+    },
+    {
+      "id": "R2-hours",
+      "release": "R2",
+      "stackFrames": 3,
+      "hoursFrame": "hours-C03j1Os5.js:1:26",
+      "fetchedFiles": 4,
+      "fetchedBytes": 0,
+      "ticketFile": "reports/handoff/tickets/R2-hours.json"
+    },
+    {
+      "id": "R2-print",
+      "release": "R2",
+      "stackFrames": 3,
+      "hoursFrame": "hours-BY84X5bC.js:1:42",
+      "fetchedFiles": 4,
+      "fetchedBytes": 0,
+      "ticketFile": "reports/handoff/tickets/R2-print.json"
+    }
+  ]
+}

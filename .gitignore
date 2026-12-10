@@ -92,3 +92,7 @@ temp/
 *recording*.webm
 *recording*.mp4
 *trace*.jsonl
+
+# 跨电脑交接演练：临时工作站沙箱与实验室构建中间产物（交接包 handoff-dist/ 与 reports/handoff/ 为交付证据，保留）
+.handoff-run/
+.handoff-build/

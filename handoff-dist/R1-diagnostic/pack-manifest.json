@@ -1,0 +1,150 @@
+{
+  "schema": "repair-directory-handoff-pack/1",
+  "release": "R1",
+  "editionTitle": "第一版（旧二维码印出版，营业表走 src/legacy/hours.ts）",
+  "builtAt": "2026-12-10T20:52:20.865Z",
+  "sourceSnapshotLabel": "handoff-lab/v1",
+  "pathPolicy": "所有源码身份均为仓库相对 POSIX 逻辑路径；map 中的发布机绝对路径已在构建期剥离归一；包内不含工作站本地绝对路径。",
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "1933bd3351622ea7ea4fa62499b5e030d0aed3ba246ffceda1833b0210da479f",
+      "bytes": 314,
+      "role": "source"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "64d0087a3cff6bb145d02eb42a8249643e54593511ff32af07576b202600b460",
+      "bytes": 2579,
+      "role": "source"
+    },
+    {
+      "path": "src/legacy/hours.ts",
+      "sha256": "5f88f61fbd22ba97258704d19fa7a9c1472de30d3b1833796c17353b52e71cc5",
+      "bytes": 656,
+      "role": "source"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "a25c01d76f0b9d5538b07e7bb4f17cb2f2da12f4d03cc52a310fc051a281bd64",
+      "bytes": 238,
+      "role": "source"
+    },
+    {
+      "path": "src/print/hours.ts",
+      "sha256": "dc2de25ff5bdcd68b1d50c6826278654f6b498d859a366155eed7667102c0b0c",
+      "bytes": 387,
+      "role": "source"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "1d77bbd3db9114229dab30e15899db154161cc73b44f539799e20de31fdba967",
+      "bytes": 1335,
+      "role": "source"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkFile": "hours-BY84X5bC.js",
+      "mapFile": "hours-BY84X5bC.js.map",
+      "mapSha256": "80908dd2c717a4683526858dcdd95fc16cc0864dd49a92554135bd087bdc6093"
+    },
+    {
+      "chunkFile": "hours-CitSc2zF.js",
+      "mapFile": "hours-CitSc2zF.js.map",
+      "mapSha256": "123302525de8d97ca6467f58da4715d96336f2ea337bada7f34def6ae6c1773d"
+    },
+    {
+      "chunkFile": "index-CZo-HKqV.js",
+      "mapFile": "index-CZo-HKqV.js.map",
+      "mapSha256": "8776d9436be036b217464931778dcd8f7aa770790f8b233bda66f346291738be"
+    }
+  ],
+  "ticketIds": [
+    "R1-hours",
+    "R1-print"
+  ],
+  "ledger": "statement-ledger.json",
+  "decoderParity": [
+    {
+      "ticketId": "R1-hours",
+      "chunk": "hours-CitSc2zF.js",
+      "frame": {
+        "line": 1,
+        "column": 54
+      },
+      "builtin": {
+        "source": "src/legacy/hours.ts",
+        "line": 10,
+        "column": 10
+      },
+      "sourceMapLib": {
+        "source": "src/legacy/hours.ts",
+        "line": 10,
+        "column": 10,
+        "name": null
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R1-hours",
+      "chunk": "index-CZo-HKqV.js",
+      "frame": {
+        "line": 49,
+        "column": 36148
+      },
+      "builtin": {
+        "source": "src/App.tsx",
+        "line": 19,
+        "column": 17
+      },
+      "sourceMapLib": {
+        "source": "src/App.tsx",
+        "line": 19,
+        "column": 17,
+        "name": "weekdayHours"
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R1-print",
+      "chunk": "hours-BY84X5bC.js",
+      "frame": {
+        "line": 1,
+        "column": 42
+      },
+      "builtin": {
+        "source": "src/print/hours.ts",
+        "line": 6,
+        "column": 10
+      },
+      "sourceMapLib": {
+        "source": "src/print/hours.ts",
+        "line": 6,
+        "column": 10,
+        "name": null
+      },
+      "agree": true
+    },
+    {
+      "ticketId": "R1-print",
+      "chunk": "index-CZo-HKqV.js",
+      "frame": {
+        "line": 49,
+        "column": 36309
+      },
+      "builtin": {
+        "source": "src/App.tsx",
+        "line": 22,
+        "column": 8
+      },
+      "sourceMapLib": {
+        "source": "src/App.tsx",
+        "line": 22,
+        "column": 8,
+        "name": "printCaption"
+      },
+      "agree": true
+    }
+  ]
+}

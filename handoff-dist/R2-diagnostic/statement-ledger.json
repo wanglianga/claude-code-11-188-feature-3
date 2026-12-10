@@ -1,0 +1,60 @@
+{
+  "schema": "repair-directory-handoff-ledger/1",
+  "release": "R2",
+  "generatedAt": "2026-12-10T20:52:21.756Z",
+  "note": "每条工单的权威定位指纹；工作站查错时以本地源码 SHA-256 复核，不符即判位置无法核实。",
+  "tickets": [
+    {
+      "ticketId": "R2-hours",
+      "release": "R2",
+      "area": "hours",
+      "url": "http://127.0.0.1:33317/?hoursError=1",
+      "chunk": "hours-C03j1Os5.js",
+      "generated": {
+        "line": 1,
+        "column": 26
+      },
+      "logicalPath": "src/hours.ts",
+      "line": 7,
+      "column": 10,
+      "statement": "throw new Error(\"[R2] current business hours unavailable\");",
+      "statementRaw": "    throw new Error(\"[R2] current business hours unavailable\");",
+      "fileSha256": "91bb533fee3ebbfe4381068b63ad891ec3ef626a04a286df749f032affd8af0d",
+      "mapFile": "hours-C03j1Os5.js.map",
+      "mapSha256": "323b2816ea09a1f290b3ae9cbd660779067fbbc32864427f49680c6f65fc19af",
+      "canonicalChecks": {
+        "logicalPath": true,
+        "line": true,
+        "statementContains": true,
+        "hashMatchesManifest": true,
+        "decoderParity": true
+      }
+    },
+    {
+      "ticketId": "R2-print",
+      "release": "R2",
+      "area": "print",
+      "url": "http://127.0.0.1:39625/?printError=1",
+      "chunk": "hours-BY84X5bC.js",
+      "generated": {
+        "line": 1,
+        "column": 42
+      },
+      "logicalPath": "src/print/hours.ts",
+      "line": 6,
+      "column": 10,
+      "statement": "throw new Error(\"Counter print caption unavailable\");",
+      "statementRaw": "    throw new Error(\"Counter print caption unavailable\");",
+      "fileSha256": "dc2de25ff5bdcd68b1d50c6826278654f6b498d859a366155eed7667102c0b0c",
+      "mapFile": "hours-BY84X5bC.js.map",
+      "mapSha256": "80908dd2c717a4683526858dcdd95fc16cc0864dd49a92554135bd087bdc6093",
+      "canonicalChecks": {
+        "logicalPath": true,
+        "line": true,
+        "statementContains": true,
+        "hashMatchesManifest": true,
+        "decoderParity": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "R1-print",
+  "release": "R1",
+  "area": "print",
+  "capturedAt": "2026-12-10T20:52:16.698Z",
+  "url": "http://127.0.0.1:36767/?printError=1",
+  "expectedLocation": "src/print/hours.ts:6",
+  "expectedStatement": "throw new Error(\"Counter print caption unavailable\")",
+  "receipt": {
+    "release": "R1",
+    "area": "print",
+    "address": "松桥路 21 号",
+    "doorplate": "合成门牌 1 号",
+    "url": "http://127.0.0.1:36767/?printError=1",
+    "stack": "Error: Counter print caption unavailable\n    at r (http://127.0.0.1:36767/assets/hours-BY84X5bC.js:1:42)\n    at U (http://127.0.0.1:36767/assets/index-CZo-HKqV.js:49:36309)"
+  },
+  "browserConsole": [
+    "Error: Counter print caption unavailable\n    at r (http://127.0.0.1:36767/assets/hours-BY84X5bC.js:1:42)\n    at U (http://127.0.0.1:36767/assets/index-CZo-HKqV.js:49:36309)"
+  ],
+  "networkFetches": [
+    {
+      "url": "/?printError=1",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/index-CZo-HKqV.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/index-BwpAd6je.css",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8",
+      "contentLength": null
+    },
+    {
+      "url": "/assets/hours-BY84X5bC.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentLength": null
+    }
+  ]
+}

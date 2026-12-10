@@ -38,3 +38,15 @@ services:
     environment:
       VERIFY_PORT: "8137"
     command: ["npm", "run", "verify"]
+
+  # 可选：容器内执行「跨电脑离线诊断交接」两轮验收
+  # （重建同名组件两版样本 → Chromium 捕获真实工单 → 组装首班完整包/续班增量包
+  #   → 新电脑首接旧版 + 旧机接第二版交错演练 + 错版替换/移动资料 → 公开零私有字节审计）
+  handoff:
+    image: repair-directory:1.0.0
+    build:
+      context: .
+    profiles: ["handoff"]
+    environment:
+      PUBLIC_AUDIT_PORT: "8149"
+    command: ["npm", "run", "handoff:accept"]

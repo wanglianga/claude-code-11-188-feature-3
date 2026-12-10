@@ -1,0 +1,226 @@
+{
+  "schema": "repair-directory-handoff-public-audit/1",
+  "auditedAt": "2026-12-10T20:52:51.545Z",
+  "criterion": "诊断资料与工作站本地路径进入公开交付的字节数必须为零",
+  "markers": [
+    "statement-ledger",
+    "handoff-R1",
+    "handoff-R2",
+    "handoff-manifest",
+    "handoff-lab",
+    "handoff-drill",
+    "handoff-pack",
+    "HANDOFF-README",
+    ".handoff-run",
+    "offline-guard",
+    "D:/claude-code-qa",
+    "D:\\claude-code-qa",
+    "/workspace/188-feature-3/",
+    "/workspace/188-feature-3/",
+    "/home/node/.cache"
+  ],
+  "filesystem": {
+    "site": {
+      "root": "<repo>/site",
+      "exists": true,
+      "files": 44,
+      "bytes": 985414,
+      "forbiddenFiles": [],
+      "markerHits": [],
+      "sourceMappingUrlRefs": [],
+      "privateBytes": 0,
+      "pass": true
+    },
+    "dutyDist": {
+      "root": "<repo>/duty-dist",
+      "exists": true,
+      "files": 4,
+      "bytes": 244915,
+      "forbiddenFiles": [],
+      "markerHits": [],
+      "sourceMappingUrlRefs": [],
+      "privateBytes": 0,
+      "pass": true
+    }
+  },
+  "http": {
+    "ready": true,
+    "probes": [
+      {
+        "name": "居民根入口 /（R2）",
+        "url": "/",
+        "status": 200,
+        "expected": 200,
+        "bytes": 466,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "目录前缀入口 /directory/",
+        "url": "/directory/",
+        "status": 200,
+        "expected": 200,
+        "bytes": 466,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "旧二维码版 /R1/",
+        "url": "/R1/",
+        "status": 200,
+        "expected": 200,
+        "bytes": 466,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "当前版次 /R2/",
+        "url": "/R2/",
+        "status": 200,
+        "expected": 200,
+        "bytes": 466,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "首班交接包清单（不应公开）",
+        "url": "/handoff-dist/handoff-R1-full/handoff-manifest.json",
+        "status": 404,
+        "expected": 404,
+        "bytes": 13,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "R1 语句台账（不应公开）",
+        "url": "/handoff-dist/R1-diagnostic/statement-ledger.json",
+        "status": 404,
+        "expected": 404,
+        "bytes": 13,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "交接验收报告（不应公开）",
+        "url": "/reports/handoff/acceptance.json",
+        "status": 404,
+        "expected": 404,
+        "bytes": 13,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "交接实验室源码（不应公开）",
+        "url": "/handoff-lab/v1/src/legacy/hours.ts",
+        "status": 404,
+        "expected": 404,
+        "bytes": 13,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "总部维护资料（匿名应 401）",
+        "url": "/maintenance/R1/sources.json",
+        "status": 401,
+        "expected": 401,
+        "bytes": 64,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "name": "值班台界面 /duty/",
+        "url": "/duty/",
+        "status": 200,
+        "expected": 200,
+        "bytes": 513,
+        "markerHits": [],
+        "pass": true
+      }
+    ],
+    "fetchedAssets": [
+      {
+        "url": "/R1/assets/index-1xexiUjG.js",
+        "status": 200,
+        "bytes": 209968,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/R1/assets/index-Dp2vjk78.css",
+        "status": 200,
+        "bytes": 5750,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/R2/assets/index-DK8Hk7qm.js",
+        "status": 200,
+        "bytes": 234725,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/R2/assets/index-Dp2vjk78.css",
+        "status": 200,
+        "bytes": 5750,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/assets/index-DK8Hk7qm.js",
+        "status": 200,
+        "bytes": 234725,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/assets/index-Dp2vjk78.css",
+        "status": 200,
+        "bytes": 5750,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/directory/assets/index-DK8Hk7qm.js",
+        "status": 200,
+        "bytes": 234725,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/directory/assets/index-Dp2vjk78.css",
+        "status": 200,
+        "bytes": 5750,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/duty/assets/duty-CyNGp0fP.js",
+        "status": 200,
+        "bytes": 236403,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      },
+      {
+        "url": "/duty/assets/duty-Duj-2gbU.css",
+        "status": 200,
+        "bytes": 7486,
+        "sourceMappingUrlRef": false,
+        "markerHits": [],
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "privateMaterialBytes": 0,
+  "pass": true
+}
